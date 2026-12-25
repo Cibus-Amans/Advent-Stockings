@@ -25,7 +25,6 @@ header p {
 .fireplace {
     display: block;
     margin: auto;
-    border: 1px solid #ffffff;
     position: relative;
 }
 
