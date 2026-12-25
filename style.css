@@ -82,7 +82,7 @@ button {
 }
 
 canvas {
-    border: 2px solid white;
     height: 200px;
     width: 400px;
+    display: block;
 }
