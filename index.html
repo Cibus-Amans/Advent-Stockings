@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fireplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>The Fireplace</h1>
+        <p>See what the creator left in each of the stockings</p>
+    </header>
+    <div id="message" hidden>
+        <h1>Message</h1>
+        <p id="msg"></p>
+        <img src="dog.jpg" alt="Dog" hidden>
+        <canvas id="canvas" width="800" height="300"></canvas>
+        <button onclick="message.hidden=true">Close</button>
+    </div>
+    <figure>
+        <img src="2026_12_24_10y_Kleki.png" alt="Stocking" class="stocking" id="red" >
+        <img src="2026_12_24_10z_Kleki (1).png" alt="Stocking" class="stocking" id="green">
+        <img src="2026_12_24_10z_Kleki.png" alt="Stocking" class="stocking" id="blue">
+        <img src="2026_12_24_10x_Kleki.png" alt="Fireplace" class="fireplace">
+        
+    </figure>
+    
+    <script src="main.js"></script>
+    <script>
+        const audio = new Audio('Voicy_Rickroll.mp3');
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        let audioCtx;
+        let analyser;
+        let data;
+        
+
+        audio.onplay = () => {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+
+                const source = audioCtx.createMediaElementSource(audio);
+                analyser = audioCtx.createAnalyser();
+
+                source.connect(analyser);
+                analyser.connect(audioCtx.destination);
+
+                analyser.fftSize = 128;
+
+                data = new Uint8Array(analyser.frequencyBinCount);
+
+                draw();
+            }
+
+            audioCtx.resume();
+        };
+
+        function draw() {
+            analyser.getByteFrequencyData(data);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
+
+            const barWidth = canvas.width / data.length;
+
+            ctx.fillStyle = "black";
+
+            for (let i = 0; i < data.length; i++) {
+                const height = (data[i] / 255) * canvas.height;
+
+                ctx.fillStyle = `hsl(${i / data.length * 360}, 80%, 60%)`;
+
+                ctx.fillRect(
+                    i * barWidth,
+                    canvas.height - height,
+                    barWidth - 1,
+                    height
+                ); // create one bar!
+            }
+            requestAnimationFrame(draw);
+        }
+    </script>
+    
+</body>
+</html>
